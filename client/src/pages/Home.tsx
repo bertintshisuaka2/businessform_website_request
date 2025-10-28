@@ -48,11 +48,14 @@ export default function Home() {
         {/* Company Info and Admin Login */}
         <div className="container pb-4">
           <div className="flex items-center justify-between">
-            <div>
+            <div className="flex-1">
+              {/* Empty space for balance */}
+            </div>
+            <div className="flex-1 text-center">
               <h1 className="text-xl font-bold text-yellow-500">{t("company.name")}</h1>
               <p className="text-sm text-yellow-400/80">{t("company.tagline")}</p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex-1 flex items-center gap-4 justify-end">
               <Button 
                 variant="ghost" 
                 size="sm" 

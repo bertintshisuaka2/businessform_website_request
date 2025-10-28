@@ -75,3 +75,7 @@
 
 - [x] Increase congratulations page display time from 5 seconds to 15 seconds
 - [x] Add countdown timer showing seconds remaining before redirect
+
+## Header Layout Adjustment
+
+- [x] Center "Divalaser Software Solutions" text in header instead of left alignment
