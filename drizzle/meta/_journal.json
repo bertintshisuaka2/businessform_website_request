@@ -29,6 +29,13 @@
       "when": 1761670923109,
       "tag": "0003_nasty_wolf_cub",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1761671344179,
+      "tag": "0004_minor_bishop",
+      "breakpoints": true
     }
   ]
 }

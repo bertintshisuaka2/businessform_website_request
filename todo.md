@@ -57,3 +57,16 @@
 - [x] Track deleted items count in database or localStorage
 - [x] Display congratulations message on front page after successful submission
 - [x] Add icons for statistics (document icon for submissions, trash icon for deleted)
+
+## Trash/Recycle Bin System
+
+- [x] Add 'deleted' flag to customer submissions instead of hard delete
+- [x] Add deletedAt timestamp field to track when items were moved to trash
+- [x] Create Trash page to display deleted items
+- [x] Add restore button to recover deleted items
+- [x] Require PIN confirmation before moving items to trash
+- [x] Require PIN confirmation before permanently deleting from trash
+- [x] Add permanent delete button in trash view
+- [x] Update delete mutation to soft delete (set deleted flag)
+- [x] Update list query to exclude deleted items
+- [x] Create trash list query to show only deleted items

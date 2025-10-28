@@ -17,7 +17,18 @@ import {
 } from "@/components/ui/select";
 import { trpc } from "@/lib/trpc";
 import { Trash2, LogOut, FileText, Trash } from "lucide-react";
-import { useEffect } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Link } from "wouter";
+import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -27,6 +38,9 @@ export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const utils = trpc.useUtils();
   const { t } = useLanguage();
+  const [pinDialogOpen, setPinDialogOpen] = useState(false);
+  const [pin, setPin] = useState("");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   // Check if admin is authenticated
   useEffect(() => {
@@ -41,12 +55,15 @@ export default function AdminDashboard() {
 
   const deleteMutation = trpc.customer.delete.useMutation({
     onSuccess: () => {
-      toast.success(t("admin.deleteSuccess"));
+      toast.success("Item moved to trash");
+      setPinDialogOpen(false);
+      setPin("");
+      setSelectedId(null);
       utils.customer.list.invalidate();
       utils.customer.getStats.invalidate();
     },
     onError: (error: any) => {
-      toast.error(`${t("admin.deleteError")}: ${error.message}`);
+      toast.error(error.message === "Invalid PIN" ? "Invalid PIN" : `Delete failed: ${error.message}`);
     },
   });
 
@@ -66,9 +83,13 @@ export default function AdminDashboard() {
   };
 
   const handleDelete = (id: number) => {
-    if (confirm(t("admin.deleteConfirm"))) {
-      deleteMutation.mutate({ id });
-    }
+    setSelectedId(id);
+    setPinDialogOpen(true);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!selectedId || !pin) return;
+    deleteMutation.mutate({ id: selectedId, pin });
   };
 
   const handleStatusChange = (id: number, status: string) => {
@@ -81,15 +102,27 @@ export default function AdminDashboard() {
       <header className="bg-black border-b border-yellow-500/20">
         <div className="container flex h-16 items-center justify-between">
           <h1 className="text-xl font-bold text-yellow-500">{t("admin.dashboard")}</h1>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleLogout}
-            className="text-yellow-500 border-yellow-500 hover:bg-yellow-500 hover:text-black"
-          >
-            <LogOut className="w-4 h-4 mr-2" />
-            {t("admin.logout")}
-          </Button>
+          <div className="flex items-center gap-4">
+            <Link href="/admin/trash">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-yellow-500 hover:text-yellow-400 hover:bg-yellow-500/10"
+              >
+                <Trash className="w-4 h-4 mr-2" />
+                Trash
+              </Button>
+            </Link>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleLogout}
+              className="text-yellow-500 border-yellow-500 hover:bg-yellow-500 hover:text-black"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              {t("admin.logout")}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -211,6 +244,53 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
       </div>
+
+      {/* PIN Confirmation Dialog */}
+      <Dialog open={pinDialogOpen} onOpenChange={setPinDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Confirm Delete</DialogTitle>
+            <DialogDescription>
+              Enter your admin PIN to move this item to trash.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="confirm-pin">Admin PIN</Label>
+              <Input
+                id="confirm-pin"
+                type="password"
+                inputMode="numeric"
+                maxLength={4}
+                placeholder="Enter 4-digit PIN"
+                value={pin}
+                onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
+                className="text-center text-2xl tracking-widest"
+                autoFocus
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setPinDialogOpen(false);
+                setPin("");
+                setSelectedId(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={pin.length !== 4 || deleteMutation.isPending}
+            >
+              {deleteMutation.isPending ? "Deleting..." : "Move to Trash"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

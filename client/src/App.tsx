@@ -10,6 +10,7 @@ import AdminLogin from "./pages/AdminLogin";
 import CustomerForm from "./pages/CustomerForm";
 import AdminDashboard from "./pages/AdminDashboard";
 import SubmissionSuccess from "./pages/SubmissionSuccess";
+import Trash from "./pages/Trash";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -20,6 +21,7 @@ function Router() {
       <Route path={"/success"} component={SubmissionSuccess} />
       <Route path={"/admin/login"} component={AdminLogin} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
+      <Route path={"/admin/trash"} component={Trash} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

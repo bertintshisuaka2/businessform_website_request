@@ -7,6 +7,8 @@ import { getDb } from "./db";
 import { customerSubmissions, statistics } from "../drizzle/schema";
 import { eq, sql } from "drizzle-orm";
 
+const ADMIN_PIN = "3495";
+
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
@@ -45,18 +47,48 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new Error("Database not available");
         
-        const results = await db.select().from(customerSubmissions).orderBy(customerSubmissions.createdAt);
+        // Only return non-deleted items
+        const results = await db.select()
+          .from(customerSubmissions)
+          .where(eq(customerSubmissions.deleted, 0))
+          .orderBy(customerSubmissions.createdAt);
+        return results;
+      }),
+    
+    listTrash: publicProcedure
+      .query(async () => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        
+        // Only return deleted items
+        const results = await db.select()
+          .from(customerSubmissions)
+          .where(eq(customerSubmissions.deleted, 1))
+          .orderBy(customerSubmissions.deletedAt);
         return results;
       }),
     
     delete: publicProcedure
-      .input(z.object({ id: z.number() }))
+      .input(z.object({ 
+        id: z.number(),
+        pin: z.string()
+      }))
       .mutation(async ({ input }) => {
         const db = await getDb();
         if (!db) throw new Error("Database not available");
         
-        // Delete the submission
-        await db.delete(customerSubmissions).where(eq(customerSubmissions.id, input.id));
+        // Verify PIN
+        if (input.pin !== ADMIN_PIN) {
+          throw new Error("Invalid PIN");
+        }
+        
+        // Soft delete: move to trash
+        await db.update(customerSubmissions)
+          .set({ 
+            deleted: 1,
+            deletedAt: new Date()
+          })
+          .where(eq(customerSubmissions.id, input.id));
         
         // Update deleted count in statistics
         const stats = await db.select().from(statistics).limit(1);
@@ -67,6 +99,51 @@ export const appRouter = router({
             .set({ deletedCount: sql`${statistics.deletedCount} + 1` })
             .where(eq(statistics.id, stats[0].id));
         }
+        
+        return { success: true };
+      }),
+    
+    restore: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        
+        // Restore from trash
+        await db.update(customerSubmissions)
+          .set({ 
+            deleted: 0,
+            deletedAt: null
+          })
+          .where(eq(customerSubmissions.id, input.id));
+        
+        // Decrease deleted count in statistics
+        const stats = await db.select().from(statistics).limit(1);
+        if (stats.length > 0 && stats[0].deletedCount > 0) {
+          await db.update(statistics)
+            .set({ deletedCount: sql`${statistics.deletedCount} - 1` })
+            .where(eq(statistics.id, stats[0].id));
+        }
+        
+        return { success: true };
+      }),
+    
+    permanentDelete: publicProcedure
+      .input(z.object({ 
+        id: z.number(),
+        pin: z.string()
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        
+        // Verify PIN
+        if (input.pin !== ADMIN_PIN) {
+          throw new Error("Invalid PIN");
+        }
+        
+        // Permanently delete from database
+        await db.delete(customerSubmissions).where(eq(customerSubmissions.id, input.id));
         
         return { success: true };
       }),
@@ -91,9 +168,10 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new Error("Database not available");
         
-        // Get total submissions count
+        // Get total submissions count (excluding deleted)
         const submissionsCount = await db.select({ count: sql<number>`count(*)` })
-          .from(customerSubmissions);
+          .from(customerSubmissions)
+          .where(eq(customerSubmissions.deleted, 0));
         
         // Get deleted count from statistics
         const stats = await db.select().from(statistics).limit(1);
