@@ -3,19 +3,26 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function SubmissionSuccess() {
   const { t } = useLanguage();
+  const [countdown, setCountdown] = useState(15);
 
   useEffect(() => {
-    // Confetti effect or celebration animation could be added here
-    const timer = setTimeout(() => {
-      // Auto redirect after 5 seconds
-      window.location.href = "/";
-    }, 5000);
+    // Countdown timer
+    const countdownInterval = setInterval(() => {
+      setCountdown(prev => {
+        if (prev <= 1) {
+          clearInterval(countdownInterval);
+          window.location.href = "/";
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
 
-    return () => clearTimeout(timer);
+    return () => clearInterval(countdownInterval);
   }, []);
 
   return (
@@ -38,7 +45,7 @@ export default function SubmissionSuccess() {
               Thank you for choosing Divalaser Software Solutions. Our team will review your request and get back to you shortly with a custom quote for your business website.
             </p>
             <p className="text-md text-gray-500">
-              You will be redirected to the home page in a few seconds...
+              You will be redirected to the home page in <span className="font-bold text-blue-600">{countdown}</span> seconds...
             </p>
           </div>
           

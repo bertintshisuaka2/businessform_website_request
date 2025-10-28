@@ -70,3 +70,8 @@
 - [x] Update delete mutation to soft delete (set deleted flag)
 - [x] Update list query to exclude deleted items
 - [x] Create trash list query to show only deleted items
+
+## UX Improvements
+
+- [x] Increase congratulations page display time from 5 seconds to 15 seconds
+- [x] Add countdown timer showing seconds remaining before redirect
