@@ -58,6 +58,21 @@ export const appRouter = router({
         await db.delete(customerSubmissions).where(eq(customerSubmissions.id, input.id));
         return { success: true };
       }),
+    
+    updateStatus: publicProcedure
+      .input(z.object({ 
+        id: z.number(),
+        status: z.enum(["pending", "in_progress", "completed"])
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        
+        await db.update(customerSubmissions)
+          .set({ status: input.status })
+          .where(eq(customerSubmissions.id, input.id));
+        return { success: true };
+      }),
   }),
 });
 

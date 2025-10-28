@@ -41,3 +41,11 @@
 - [x] Create admin dashboard to view all customer submissions
 - [x] Add delete button with trash icon for each customer entry
 - [x] Add logout button in admin dashboard
+
+## Additional Features
+
+- [x] Verify delete button with trash icon is visible in admin dashboard
+- [x] Add status field to customer submissions (e.g., Pending, In Progress, Completed)
+- [x] Implement language switch functionality (English/French)
+- [x] Translate all text content to French
+- [x] Store language preference in localStorage

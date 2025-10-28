@@ -35,6 +35,7 @@ export const customerSubmissions = mysqlTable("customer_submissions", {
   website: text("website"),
   description: text("description"),
   requirements: text("requirements"),
+  status: mysqlEnum("status", ["pending", "in_progress", "completed"]).default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

@@ -7,9 +7,11 @@ import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function CustomerForm() {
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     businessName: "",
     contactName: "",
@@ -22,7 +24,7 @@ export default function CustomerForm() {
 
   const submitMutation = trpc.customer.submit.useMutation({
     onSuccess: () => {
-      toast.success("Your request has been submitted successfully!");
+      toast.success(t("form.success"));
       setFormData({
         businessName: "",
         contactName: "",
@@ -34,8 +36,8 @@ export default function CustomerForm() {
       });
       setTimeout(() => setLocation("/"), 2000);
     },
-    onError: (error) => {
-      toast.error(`Submission failed: ${error.message}`);
+    onError: (error: any) => {
+      toast.error(`${t("form.error")}: ${error.message}`);
     },
   });
 
@@ -56,41 +58,41 @@ export default function CustomerForm() {
       <div className="container max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle className="text-3xl">Website Request Form</CardTitle>
+            <CardTitle className="text-3xl">{t("form.title")}</CardTitle>
             <CardDescription>
-              Fill out the information below and we'll get back to you with a custom quote for your business website.
+              {t("form.description")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="businessName">Business Name *</Label>
+                  <Label htmlFor="businessName">{t("form.businessName")} *</Label>
                   <Input
                     id="businessName"
                     name="businessName"
                     value={formData.businessName}
                     onChange={handleChange}
                     required
-                    placeholder="Your Business Name"
+                    placeholder={t("form.businessName")}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="contactName">Contact Name *</Label>
+                  <Label htmlFor="contactName">{t("form.contactName")} *</Label>
                   <Input
                     id="contactName"
                     name="contactName"
                     value={formData.contactName}
                     onChange={handleChange}
                     required
-                    placeholder="Your Full Name"
+                    placeholder={t("form.contactName")}
                   />
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email Address *</Label>
+                  <Label htmlFor="email">{t("form.email")} *</Label>
                   <Input
                     id="email"
                     name="email"
@@ -98,24 +100,24 @@ export default function CustomerForm() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="your@email.com"
+                    placeholder={t("form.email")}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
+                  <Label htmlFor="phone">{t("form.phone")}</Label>
                   <Input
                     id="phone"
                     name="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="(123) 456-7890"
+                    placeholder={t("form.phone")}
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="website">Current Website (if any)</Label>
+                <Label htmlFor="website">{t("form.website")}</Label>
                 <Input
                   id="website"
                   name="website"
@@ -127,27 +129,27 @@ export default function CustomerForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Business Description *</Label>
+                <Label htmlFor="description">{t("form.businessDescription")} *</Label>
                 <Textarea
                   id="description"
                   name="description"
                   value={formData.description}
                   onChange={handleChange}
                   required
-                  placeholder="Tell us about your business, what you do, and who your target customers are..."
+                  placeholder={t("form.businessDescription")}
                   rows={4}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="requirements">Website Requirements *</Label>
+                <Label htmlFor="requirements">{t("form.requirements")} *</Label>
                 <Textarea
                   id="requirements"
                   name="requirements"
                   value={formData.requirements}
                   onChange={handleChange}
                   required
-                  placeholder="What features do you need? (e.g., contact form, e-commerce, blog, booking system, etc.)"
+                  placeholder={t("form.requirements")}
                   rows={4}
                 />
               </div>
@@ -158,14 +160,14 @@ export default function CustomerForm() {
                   className="flex-1"
                   disabled={submitMutation.isPending}
                 >
-                  {submitMutation.isPending ? "Submitting..." : "Submit Request"}
+                  {submitMutation.isPending ? t("form.submitting") : t("form.submit")}
                 </Button>
                 <Button 
                   type="button" 
                   variant="outline"
                   onClick={() => setLocation("/")}
                 >
-                  Cancel
+                  {t("form.cancel")}
                 </Button>
               </div>
             </form>

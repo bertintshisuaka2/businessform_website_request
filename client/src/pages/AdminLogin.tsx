@@ -5,12 +5,14 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const ADMIN_PIN = "3495";
 
 export default function AdminLogin() {
   const [pin, setPin] = useState("");
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,10 +20,10 @@ export default function AdminLogin() {
     if (pin === ADMIN_PIN) {
       // Store admin session in localStorage
       localStorage.setItem("adminAuthenticated", "true");
-      toast.success("Login successful!");
+      toast.success(t("login.success"));
       setLocation("/admin/dashboard");
     } else {
-      toast.error("Invalid PIN. Please try again.");
+      toast.error(t("login.error"));
       setPin("");
     }
   };
@@ -30,21 +32,21 @@ export default function AdminLogin() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800">
       <Card className="w-full max-w-md mx-4">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Admin Login</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">{t("login.title")}</CardTitle>
           <CardDescription className="text-center">
-            Enter your 4-digit PIN to access the admin dashboard
+            {t("login.description")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="pin">PIN Code</Label>
+              <Label htmlFor="pin">{t("login.pin")}</Label>
               <Input
                 id="pin"
                 type="password"
                 inputMode="numeric"
                 maxLength={4}
-                placeholder="Enter 4-digit PIN"
+                placeholder={t("login.pinPlaceholder")}
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
                 className="text-center text-2xl tracking-widest"
@@ -52,7 +54,7 @@ export default function AdminLogin() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={pin.length !== 4}>
-              Login
+              {t("login.login")}
             </Button>
             <Button 
               type="button" 
@@ -60,7 +62,7 @@ export default function AdminLogin() {
               className="w-full"
               onClick={() => setLocation("/")}
             >
-              Back to Home
+              {t("login.backHome")}
             </Button>
           </form>
         </CardContent>

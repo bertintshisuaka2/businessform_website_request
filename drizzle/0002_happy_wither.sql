@@ -1,0 +1,1 @@
+ALTER TABLE `customer_submissions` ADD `status` enum('pending','in_progress','completed') DEFAULT 'pending' NOT NULL;
