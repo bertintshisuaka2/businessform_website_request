@@ -15,9 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
-import { Trash2, LogOut } from "lucide-react";
+import { Trash2, LogOut, FileText, Trash } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
@@ -38,11 +37,13 @@ export default function AdminDashboard() {
   }, [setLocation]);
 
   const { data: submissions, isLoading } = trpc.customer.list.useQuery();
+  const { data: stats } = trpc.customer.getStats.useQuery();
 
   const deleteMutation = trpc.customer.delete.useMutation({
     onSuccess: () => {
       toast.success(t("admin.deleteSuccess"));
       utils.customer.list.invalidate();
+      utils.customer.getStats.invalidate();
     },
     onError: (error: any) => {
       toast.error(`${t("admin.deleteError")}: ${error.message}`);
@@ -74,16 +75,6 @@ export default function AdminDashboard() {
     updateStatusMutation.mutate({ id, status });
   };
 
-  const getStatusBadge = (status: string) => {
-    const statusMap: Record<string, { variant: "default" | "secondary" | "destructive" | "outline", label: string }> = {
-      pending: { variant: "outline", label: t("status.pending") },
-      in_progress: { variant: "secondary", label: t("status.in_progress") },
-      completed: { variant: "default", label: t("status.completed") },
-    };
-    const config = statusMap[status] || statusMap.pending;
-    return <Badge variant={config.variant}>{config.label}</Badge>;
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -103,7 +94,43 @@ export default function AdminDashboard() {
       </header>
 
       {/* Main Content */}
-      <div className="container py-8">
+      <div className="container py-8 space-y-6">
+        {/* Statistics Cards */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* Total Submissions Card */}
+          <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg font-medium">Total Submissions</CardTitle>
+                <div className="p-3 bg-white/20 rounded-lg">
+                  <FileText className="w-6 h-6" />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-bold">{stats?.totalSubmissions || 0}</div>
+              <p className="text-blue-100 text-sm mt-2">Customer website requests</p>
+            </CardContent>
+          </Card>
+
+          {/* Deleted Items Card */}
+          <Card className="bg-gradient-to-br from-red-500 to-red-600 text-white">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg font-medium">Deleted Items</CardTitle>
+                <div className="p-3 bg-white/20 rounded-lg">
+                  <Trash className="w-6 h-6" />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-bold">{stats?.deletedCount || 0}</div>
+              <p className="text-red-100 text-sm mt-2">Total submissions removed</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Submissions Table */}
         <Card>
           <CardHeader>
             <CardTitle>{t("admin.submissions")}</CardTitle>

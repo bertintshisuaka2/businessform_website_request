@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import AdminLogin from "./pages/AdminLogin";
 import CustomerForm from "./pages/CustomerForm";
 import AdminDashboard from "./pages/AdminDashboard";
+import SubmissionSuccess from "./pages/SubmissionSuccess";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -16,6 +17,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/form"} component={CustomerForm} />
+      <Route path={"/success"} component={SubmissionSuccess} />
       <Route path={"/admin/login"} component={AdminLogin} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/404"} component={NotFound} />

@@ -22,6 +22,13 @@
       "when": 1761670442261,
       "tag": "0002_happy_wither",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1761670923109,
+      "tag": "0003_nasty_wolf_cub",
+      "breakpoints": true
     }
   ]
 }

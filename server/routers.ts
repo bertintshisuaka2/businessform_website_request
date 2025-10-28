@@ -4,8 +4,8 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-import { customerSubmissions } from "../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { customerSubmissions, statistics } from "../drizzle/schema";
+import { eq, sql } from "drizzle-orm";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -55,7 +55,19 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new Error("Database not available");
         
+        // Delete the submission
         await db.delete(customerSubmissions).where(eq(customerSubmissions.id, input.id));
+        
+        // Update deleted count in statistics
+        const stats = await db.select().from(statistics).limit(1);
+        if (stats.length === 0) {
+          await db.insert(statistics).values({ deletedCount: 1 });
+        } else {
+          await db.update(statistics)
+            .set({ deletedCount: sql`${statistics.deletedCount} + 1` })
+            .where(eq(statistics.id, stats[0].id));
+        }
+        
         return { success: true };
       }),
     
@@ -72,6 +84,25 @@ export const appRouter = router({
           .set({ status: input.status })
           .where(eq(customerSubmissions.id, input.id));
         return { success: true };
+      }),
+    
+    getStats: publicProcedure
+      .query(async () => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        
+        // Get total submissions count
+        const submissionsCount = await db.select({ count: sql<number>`count(*)` })
+          .from(customerSubmissions);
+        
+        // Get deleted count from statistics
+        const stats = await db.select().from(statistics).limit(1);
+        const deletedCount = stats.length > 0 ? stats[0].deletedCount : 0;
+        
+        return {
+          totalSubmissions: Number(submissionsCount[0]?.count || 0),
+          deletedCount,
+        };
       }),
   }),
 });

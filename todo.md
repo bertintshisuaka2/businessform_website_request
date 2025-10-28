@@ -49,3 +49,11 @@
 - [x] Implement language switch functionality (English/French)
 - [x] Translate all text content to French
 - [x] Store language preference in localStorage
+
+## Dashboard Statistics & Messaging
+
+- [x] Add statistics card showing total number of submitted cases
+- [x] Add statistics card showing total number of deleted items
+- [x] Track deleted items count in database or localStorage
+- [x] Display congratulations message on front page after successful submission
+- [x] Add icons for statistics (document icon for submissions, trash icon for deleted)

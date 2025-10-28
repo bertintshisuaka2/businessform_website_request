@@ -24,7 +24,6 @@ export default function CustomerForm() {
 
   const submitMutation = trpc.customer.submit.useMutation({
     onSuccess: () => {
-      toast.success(t("form.success"));
       setFormData({
         businessName: "",
         contactName: "",
@@ -34,7 +33,7 @@ export default function CustomerForm() {
         description: "",
         requirements: "",
       });
-      setTimeout(() => setLocation("/"), 2000);
+      setLocation("/success");
     },
     onError: (error: any) => {
       toast.error(`${t("form.error")}: ${error.message}`);

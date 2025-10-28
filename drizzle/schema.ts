@@ -41,3 +41,13 @@ export const customerSubmissions = mysqlTable("customer_submissions", {
 
 export type CustomerSubmission = typeof customerSubmissions.$inferSelect;
 export type InsertCustomerSubmission = typeof customerSubmissions.$inferInsert;
+
+// Statistics table to track deleted items
+export const statistics = mysqlTable("statistics", {
+  id: int("id").autoincrement().primaryKey(),
+  deletedCount: int("deletedCount").default(0).notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Statistics = typeof statistics.$inferSelect;
+export type InsertStatistics = typeof statistics.$inferInsert;
