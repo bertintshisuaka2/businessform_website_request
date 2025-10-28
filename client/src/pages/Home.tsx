@@ -16,31 +16,13 @@ export default function Home() {
     <div className="min-h-screen flex flex-col">
       {/* Black Header with Yellow Text */}
       <header className="bg-black border-b border-yellow-500/20">
-        <div className="container flex h-24 items-center justify-between">
-          {/* Left: University of Phoenix Logo */}
-          <div className="flex-1 flex justify-start">
-            <img 
-              src="/uophoenix-logo.png" 
-              alt="University of Phoenix" 
-              className="h-16 object-contain"
-            />
-          </div>
-          
+        <div className="container flex h-24 items-center justify-center">
           {/* Center: Owner Photo */}
-          <div className="flex-1 flex justify-center">
+          <div className="flex justify-center">
             <img 
               src="/owner-photo.png" 
               alt="Owner" 
               className="h-20 w-20 rounded-full object-cover border-2 border-yellow-500"
-            />
-          </div>
-          
-          {/* Right: Georgia Tech Logo */}
-          <div className="flex-1 flex justify-end items-center gap-4">
-            <img 
-              src="/gatech-logo.png" 
-              alt="Georgia Tech" 
-              className="h-16 object-contain"
             />
           </div>
         </div>

@@ -79,3 +79,9 @@
 ## Header Layout Adjustment
 
 - [x] Center "Divalaser Software Solutions" text in header instead of left alignment
+
+## Header Logo Removal
+
+- [x] Remove University of Phoenix logo from header
+- [x] Remove Georgia Tech logo from header
+- [x] Adjust header layout after logo removal
