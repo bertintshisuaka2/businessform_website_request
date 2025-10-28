@@ -53,7 +53,7 @@ export default function CustomerForm() {
   };
 
   return (
-    <div className="min-h-screen bg-blue-50 py-12">
+    <div className="min-h-screen bg-blue-100 py-12">
       <div className="container max-w-3xl">
         <Card>
           <CardHeader>

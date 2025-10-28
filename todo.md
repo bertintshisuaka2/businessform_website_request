@@ -85,3 +85,7 @@
 - [x] Remove University of Phoenix logo from header
 - [x] Remove Georgia Tech logo from header
 - [x] Adjust header layout after logo removal
+
+## Form Styling Update
+
+- [x] Change customer form background to light clear blue color
