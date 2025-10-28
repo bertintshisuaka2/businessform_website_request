@@ -10,3 +10,34 @@
 - [x] Implement responsive design for all devices
 - [x] Add footer with copyright information
 - [x] Test all sections and verify content accuracy
+
+## New Features - Admin System
+
+- [ ] Update header to black background with yellow text
+- [ ] Add University of Phoenix logo on the left side of header
+- [ ] Add user's photo in the middle of header
+- [ ] Add Georgia Tech logo on the right side of header
+- [ ] Change front page background to blue
+- [ ] Create admin login page with 4-digit PIN (3495)
+- [ ] Add database feature to store customer information
+- [ ] Create admin dashboard to view all customer submissions
+- [ ] Add delete button with trash icon for each customer entry
+- [ ] Add logout button in admin dashboard
+- [ ] Create customer information form
+
+## New Features - Admin System
+
+- [x] Download University of Phoenix and Georgia Tech logos
+- [x] Copy user's photo to project assets
+- [x] Update header to black background with yellow text
+- [x] Add University of Phoenix logo on the left side of header
+- [x] Add user's photo in the middle of header
+- [x] Add Georgia Tech logo on the right side of header
+- [x] Change front page background to blue
+- [x] Upgrade project to include database functionality
+- [x] Create admin login page with 4-digit PIN (3495)
+- [x] Create customer information form
+- [x] Add database schema for customer submissions
+- [x] Create admin dashboard to view all customer submissions
+- [x] Add delete button with trash icon for each customer entry
+- [x] Add logout button in admin dashboard
