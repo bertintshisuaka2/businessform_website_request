@@ -99,36 +99,54 @@ export default function Home() {
         <div className="container">
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {/* Easy Process */}
-            <div className="bg-white border border-blue-200 rounded-lg p-8 text-center shadow-sm hover:shadow-md transition-shadow">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
-                <FileText className="w-8 h-8 text-blue-600" />
+            <div className="bg-white border border-blue-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src="/easy-process.jpg" 
+                  alt="Easy Process" 
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.easy.title")}</h3>
-              <p className="text-gray-600 leading-relaxed">
-                {t("feature.easy.description")}
-              </p>
+              <div className="p-6 text-center">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.easy.title")}</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {t("feature.easy.description")}
+                </p>
+              </div>
             </div>
 
             {/* Custom Design */}
-            <div className="bg-white border border-blue-200 rounded-lg p-8 text-center shadow-sm hover:shadow-md transition-shadow">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
-                <Palette className="w-8 h-8 text-blue-600" />
+            <div className="bg-white border border-blue-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src="/custom-design.jpg" 
+                  alt="Custom Design" 
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.custom.title")}</h3>
-              <p className="text-gray-600 leading-relaxed">
-                {t("feature.custom.description")}
-              </p>
+              <div className="p-6 text-center">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.custom.title")}</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {t("feature.custom.description")}
+                </p>
+              </div>
             </div>
 
             {/* Reach More Customers */}
-            <div className="bg-white border border-blue-200 rounded-lg p-8 text-center shadow-sm hover:shadow-md transition-shadow">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
-                <Users className="w-8 h-8 text-blue-600" />
+            <div className="bg-white border border-blue-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src="/reach-customers.jpg" 
+                  alt="Reach More Customers" 
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.reach.title")}</h3>
-              <p className="text-gray-600 leading-relaxed">
-                {t("feature.reach.description")}
-              </p>
+              <div className="p-6 text-center">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("feature.reach.title")}</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  {t("feature.reach.description")}
+                </p>
+              </div>
             </div>
           </div>
         </div>
