@@ -173,6 +173,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Our Workspace Section - Image */}
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-blue-100">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-3xl font-bold text-center text-gray-900 mb-6">{t("workspace.title")}</h3>
+            <p className="text-center text-gray-700 mb-10 max-w-2xl mx-auto">
+              {t("workspace.description")}
+            </p>
+            <div className="rounded-xl overflow-hidden shadow-2xl">
+              <img 
+                src="/business-office.jpg" 
+                alt="Modern business workspace" 
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="py-8 border-t bg-gray-50 mt-auto">
         <div className="container text-center">

@@ -42,6 +42,10 @@ const translations: Record<Language, Record<string, string>> = {
     "included.contact": "Contact form and online payment integration",
     "included.mobile": "Mobile-responsive design for all devices",
     
+    // Workspace
+    "workspace.title": "Our Modern Workspace",
+    "workspace.description": "Experience the environment where innovation meets collaboration. Our team works in a state-of-the-art facility designed to foster creativity and deliver exceptional results for your business.",
+    
     // Footer
     "footer.copyright": "© 2025 Divalaser Software Solutions. All rights reserved.",
     
@@ -126,6 +130,10 @@ const translations: Record<Language, Record<string, string>> = {
     "included.events": "Calendrier d'événements et capacités de blog",
     "included.contact": "Formulaire de contact et intégration de paiement en ligne",
     "included.mobile": "Design réactif pour tous les appareils",
+    
+    // Espace de travail
+    "workspace.title": "Notre Espace de Travail Moderne",
+    "workspace.description": "Découvrez l'environnement où l'innovation rencontre la collaboration. Notre équipe travaille dans des installations de pointe conçues pour favoriser la créativité et offrir des résultats exceptionnels pour votre entreprise.",
     
     // Footer
     "footer.copyright": "© 2025 Divalaser Solutions Logicielles. Tous droits réservés.",

@@ -89,3 +89,9 @@
 ## Form Styling Update
 
 - [x] Change customer form background to light clear blue color
+
+## Additional Image Section
+
+- [x] Search for professional business/technology image
+- [x] Add new section after "Get Started" button with image
+- [x] Design layout for the new section
